@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Heisenberg — Demo Replica</title>
+<meta name="description" content="สำเนาหน้าตาแบบโมเดิร์นสำหรับ heisenberg.ct.ws — ใช้เป็น template ปรับแต่งได้" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Spectral:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0f1724;
+--card:#0b1220;
+--muted:#94a3b8;
+--accent1:#9be7ff;
+--accent2:#8bc34a;
+--glass: rgba(255,255,255,0.03);
+--radius:12px;
+--mono: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+margin:0;
+font-family:var(--mono);
+background:
+radial-gradient(1200px 600px at 10% 10%, rgba(139,195,74,0.06), transparent 8%),
+radial-gradient(900px 500px at 90% 90%, rgba(155,231,255,0.04), transparent 6%),
+linear-gradient(180deg,#08101a 0%, #0d1620 100%);
+color:#e6eef6;
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+line-height:1.5;
+}
+
+/* layout */
+.container{max-width:1100px;margin:40px auto;padding:24px}
+header{
+display:flex;
+gap:18px;
+align-items:center;
+justify-content:space-between;
+margin-bottom:24px;
+position:relative;
+}
+.brand{
+display:flex;
+gap:12px;
+align-items:center;
+text-decoration:none;
+color:inherit;
+}
+.logo{
+width:52px;
+height:52px;
+border-radius:10px;
+background:linear-gradient(135deg,var(--accent1), #4fb0ff);
+display:grid;
+place-items:center;
+font-weight:800;
+color:#022;
+box-shadow: 0 6px 18px rgba(11,20,32,0.6), inset 0 -6px 18px rgba(255,255,255,0.06);
+font-family:"Spectral", serif;
+}
+.brand .title{font-size:18px;font-weight:700}
+.brand .sub{font-size:12px;color:var(--muted);margin-top:-2px}
+
+nav{
+display:flex;
+gap:12px;
+align-items:center;
+}
+nav a{
+color:var(--muted);
+text-decoration:none;
+padding:8px 12px;
+border-radius:8px;
+font-weight:600;
+font-size:14px;
+}
+nav a:hover{color:var(--accent1);background:var(--glass);}
+
+.cta{
+padding:10px 14px;
+background:linear-gradient(90deg,#0ea5a6, #00bcd4);
+color:#022;
+border-radius:10px;
+font-weight:700;
+text-decoration:none;
+box-shadow: 0 6px 16px rgba(3,46,59,0.35);
+}
+
+/* hero */
+.hero{
+display:grid;
+grid-template-columns:1fr 380px;
+gap:24px;
+align-items:start;
+margin-bottom:28px;
+}
+.card{
+background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+border-radius:var(--radius);
+padding:20px;
+box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+border:1px solid rgba(255,255,255,0.03);
+}
+.hero-left h1{
+margin:0 0 12px 0;
+font-size:28px;
+letter-spacing:-0.02em;
+line-height:1.05;
+}
+.muted{color:var(--muted);font-size:14px;margin-bottom:18px}
+.features{display:flex;gap:12px;flex-wrap:wrap}
+.feature{
+background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+padding:12px 14px;border-radius:10px;
+min-width:140px;
+border:1px solid rgba(255,255,255,0.02);
+font-weight:600;
+font-size:14px;
+}
+
+/* right column */
+.panel .title{font-weight:700;margin-bottom:6px}
+.panel p{color:var(--muted);font-size:14px;margin:0 0 12px 0}
+.stats{display:flex;gap:12px;margin-top:8px}
+.stat{
+background: rgba(255,255,255,0.02);
+padding:10px;border-radius:10px;flex:1;text-align:center;
+}
+.stat strong{display:block;font-size:18px}
+
+/* grid of cards */
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+}
+.grid .card{padding:16px}
+.grid .card h3{margin:0 0 10px 0;font-size:16px}
+.grid .card p{margin:0;color:var(--muted);font-size:13px}
+
+footer{
+margin-top:28px;color:var(--muted);
+display:flex;justify-content:space-between;align-items:center;gap:12px;
+font-size:13px;
+}
+
+/* responsive */
+@media (max-width:980px){
+.hero{grid-template-columns:1fr; }
+.grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+header{flex-direction:column;align-items:flex-start;gap:14px}
+nav{display:none}
+.mobile-nav-toggle{display:inline-flex}
+.container{padding:16px;margin:20px}
+.grid{grid-template-columns:1fr}
+}
+
+/* small UI niceties */
+.search{
+display:flex;align-items:center;gap:8px;background:var(--glass);padding:8px;border-radius:10px;
+border:1px solid rgba(255,255,255,0.02);
+}
+.search input{background:transparent;border:0;color:inherit;outline:none;font-size:14px}
+
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700;font-size:12px;color:var(--accent1)}
+.small{font-size:12px;color:var(--muted)}
+
+/* subtle focus */
+a:focus, button:focus, input:focus{outline:2px solid rgba(155,231,255,0.12);outline-offset:2px}
+
+</style>
+</head>
+<body>
+<div class="container" role="main">
+<header>
+<a class="brand" href="#" aria-label="Heisenberg home">
+<div class="logo">H</div>
+<div>
+<div class="title">Heisenberg</div>
+<div class="sub">experimental / demo</div>
+</div>
+</a>
+
+<nav aria-label="Primary">
+<a href="#">หน้าแรก</a>
+<a href="#">บทความ</a>
+<a href="#">ดาวน์โหลด</a>
+<a href="#">ติดต่อ</a>
+<a class="cta" href="#">ทดลองใช้งาน</a>
+</nav>
+
+<button class="mobile-nav-toggle" aria-hidden="true" style="display:none">☰</button>
+</header>
+
+<section class="hero">
+<div class="card hero-left" aria-labelledby="hero-title">
+<h1 id="hero-title">Heisenberg — Protocols, experiments & notes</h1>
+<div class="muted">อินเทอร์เฟซสไตล์มินิมอล — หน้า demo ที่ปรับแต่งได้สำหรับโครงการส่วนตัวหรือพรีเซนเทชัน</div>
+
+<div class="features" role="list">
+<div class="feature" role="listitem">Responsive</div>
+<div class="feature" role="listitem">Dark-first</div>
+<div class="feature" role="listitem">Lightweight</div>
+<div class="feature" role="listitem">Accessible</div>
+</div>
+
+<div style="height:18px"></div>
+
+<div class="card" aria-label="Quick start">
+<div style="display:flex;justify-content:space-between;align-items:center;">
+<div>
+<div class="small">เริ่มต้น</div>
+<strong>ดาวน์โหลดหรือแก้โค้ดโดยตรง</strong>
+</div>
+<div>
+<a class="badge" href="#">v1.0</a>
+</div>
+</div>
+<p style="margin-top:12px" class="small">โค้ดนี้เป็น template — ปรับสี ฟ้อนต์ และเนื้อหาได้ตามต้องการ</p>
+</div>
+</div>
+
+<aside class="card panel" aria-labelledby="panel-title">
+<h4 id="panel-title" class="title">แผงข้อมูล</h4>
+<p>สรุปสถิติและลิงก์สำคัญ</p>
+
+<div class="stats">
+<div class="stat">
+<strong>128</strong>
+<span class="small">บทความ</span>
+</div>
+<div class="stat">
+<strong>4.8k</strong>
+<span class="small">ผู้เยี่ยมชม</span>
+</div>
+</div>
+
+<div style="height:12px"></div>
+
+<div class="search" role="search" aria-label="Search site">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" stroke="#9be7ff" stroke-opacity="0.8" stroke-width="1.2"/>
+<path d="M21 21l-4.35-4.35" stroke="#9be7ff" stroke-opacity="0.8" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+<input type="search" placeholder="ค้นหา..." />
+</div>
+</aside>
+</section>
+
+<section aria-label="Content">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+<h2 style="margin:0">บทความล่าสุด</h2>
+<div class="small">อัปเดตล่าสุด: <strong style="color:var(--accent1)">20 พ.ย. 2025</strong></div>
+</div>
+
+<div class="grid" role="list">
+<article class="card" role="listitem" aria-labelledby="a1">
+<h3 id="a1">บทความ: หลักการ Heisenberg</h3>
+<p>บทสรุปสั้น ๆ เกี่ยวกับแนวคิดหลักและการประยุกต์ใช้งานเชิงเทคนิคในโปรเจคทดลอง.</p>
+</article>
+
+<article class="card" role="listitem" aria-labelledby="a2">
+<h3 id="a2">คู่มือการติดตั้ง</h3>
+<p>คำแนะนำติดตั้ง, ตัวอย่างโค้ด, และเทคนิคการตั้งค่าเบื้องต้น</p>
+</article>
+
+<article class="card" role="listitem" aria-labelledby="a3">
+<h3 id="a3">บันทึกการทดลอง</h3>
+<p>สมุดบันทึกที่รวบรวมผลการทดลองและการเปลี่ยนแปลงสำคัญ</p>
+</article>
+
+<article class="card" role="listitem" aria-labelledby="a4">
+<h3 id="a4">ดาวน์โหลด</h3>
+<p>รวมไฟล์, release tag และตัวอย่างเวอร์ชัน</p>
+</article>
+
+<article class="card" role="listitem" aria-labelledby="a5">
+<h3 id="a5">ทีม</h3>
+<p>ข้อมูลผู้พัฒนาและการติดต่อ</p>
+</article>
+
+<article class="card" role="listitem" aria-labelledby="a6">
+<h3 id="a6">FAQ</h3>
+<p>คำตอบสำหรับคำถามที่พบบ่อยเกี่ยวกับการใช้งาน</p>
+</article>
+</div>
+</section>
+
+<footer>
+<div>&copy; <strong>Heisenberg</strong> — Demo template</div>
+<div class="small">Built with ❤️ • Privacy • Terms</div>
+</footer>
+
+</div>
+
+<script>
+// small accessibility enhancement: keyboard focus ring for first tab
+(function(){
+function handleFirstTab(e){
+if(e.key === 'Tab'){
+document.documentElement.classList.add('user-is-tabbing');
+window.removeEventListener('keydown', handleFirstTab);
+}
+}
+window.addEventListener('keydown', handleFirstTab);
+
+// optional: mobile nav toggle (hidden by CSS on larger screens)
+const toggle = document.querySelector('.mobile-nav-toggle');
+if(toggle){
+toggle.addEventListener('click', ()=>{
+const nav = document.querySelector('nav');
+if(nav) nav.style.display = (nav.style.display === 'flex') ? 'none' : 'flex';
+});
+}
+})();
+</script>
+</body>
+</html>
